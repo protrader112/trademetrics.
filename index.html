@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradeDesk — Trading Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#journal"><span class="brand-mark">↗</span><span>Trade<span>Desk</span></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+      <button class="nav-link active" data-page="journal"><span>▤</span> Trading Journal</button>
+      <button class="nav-link" data-page="risk"><span>◈</span> Risk Management</button>
+      <button class="nav-link" data-page="pnl"><span>◫</span> P&amp;L Calculator</button>
+      <button class="nav-link" data-page="edge"><span>✦</span> Trading Edge</button>
+      <button class="nav-link" data-page="winrate"><span>◔</span> Win Rate</button>
+    </nav>
+    <div class="sidebar-note"><span class="pulse"></span> Market discipline, every day.</div>
+  </aside>
+  <main>
+    <header><button id="menu" aria-label="Open menu">☰</button><div class="market"><span class="pulse"></span> Market tracker ready</div><div class="date" id="today"></div></header>
+
+    <section class="page active" id="journal">
+      <div class="page-heading"><div><p class="eyebrow">YOUR PERFORMANCE LOG</p><h1>Trading Journal</h1><p>Log every decision. Learn from every trade.</p></div><button class="primary" id="openTrade">+ Add a trade</button></div>
+      <div class="stats" id="journalStats"></div>
+      <div class="panel journal-panel"><div class="panel-title"><div><h2>30 MA + CIP trade log</h2><p>Based on your workbook: execution, emotions, learning and rating.</p></div><button class="text-btn" id="clearTrades">Clear data</button></div><div class="table-wrap"><table><thead><tr><th>Sr.</th><th>Scrip</th><th>Buy Date</th><th>Time Frame</th><th>Strategy</th><th>Entry</th><th>SL Set</th><th>Target</th><th>Quantity</th><th>Capital</th><th>Exit Price</th><th>P&amp;L / Share</th><th>P&amp;L %</th><th>Total Profit</th><th>Exit Date</th><th>Why I took this trade</th><th>Learning</th><th>Mistakes</th><th>Execution / 5</th></tr></thead><tbody id="tradeRows"></tbody></table></div></div>
+    </section>
+
+    <section class="page" id="risk">
+      <div class="page-heading"><div><p class="eyebrow">PLAN BEFORE YOU TRADE</p><h1>Risk Management</h1><p>Know your position size and target before you enter.</p></div></div>
+      <div class="calculator-layout"><div class="panel calculator-card"><div class="calc-title"><span class="icon blue">◈</span><div><h2>Risk Reward Ratio</h2><p>Calculate risk, quantity &amp; target price.</p></div></div><form id="riskForm" class="form-grid"><label>Total Capital (₹)<input name="capital" type="number" placeholder="Example — 100000" value="100000" min="0"></label><label>Risk % per Trade<input name="riskPercent" type="number" placeholder="Example — 1" value="1" min="0" step="0.1"></label><label>Entry Price<input name="entry" type="number" placeholder="Example — 100" value="100" min="0" step="0.01"></label><label>Stop Loss Price<input name="stop" type="number" placeholder="Example — 95" value="95" min="0" step="0.01"></label><label>Risk : Reward<select name="rr"><option value="1">1 : 1</option><option value="2" selected>1 : 2</option><option value="3">1 : 3</option><option value="4">1 : 4</option></select></label><button class="primary full" type="submit">Calculate Quantity &amp; Target</button></form></div><div class="results" id="riskResults"><p class="eyebrow">YOUR TRADE PLAN</p><h2>Calculated position</h2><div class="result-grid"></div><div class="formula">Risk amount ÷ risk per share = quantity</div></div></div>
+    </section>
+
+    <section class="page" id="pnl">
+      <div class="page-heading"><div><p class="eyebrow">AFTER-TRADE CLARITY</p><h1>P&amp;L Calculator</h1><p>Check your actual profit after estimated charges.</p></div></div>
+      <div class="calculator-layout"><div class="panel calculator-card"><div class="calc-title"><span class="icon purple">▥</span><div><h2>Real Profit Calculator</h2><p>Check your actual profit after all charges.</p></div></div><form id="pnlForm" class="form-grid"><label>Buy Price<input name="buy" type="number" placeholder="Buy price" value="100" min="0" step="0.01"></label><label>Sell Price<input name="sell" type="number" placeholder="Sell price" value="106" min="0" step="0.01"></label><label>Quantity<input name="qty" type="number" placeholder="Quantity" value="100" min="1"></label><label>Trade Type<select name="type"><option value="intraday">Intraday</option><option value="delivery">Delivery</option></select></label><label>Broker<select name="broker"><option value="zerodha">Zerodha</option><option value="other">Other broker</option></select></label><button class="primary full" type="submit">Calculate Net Profit</button></form></div><div class="results" id="pnlResults"><p class="eyebrow">TRADE RESULT</p><h2>Net outcome</h2><div class="result-grid"></div><div class="formula">Charges are an indicative estimate, not a contract note.</div></div></div>
+    </section>
+
+    <section class="page" id="edge"><div class="page-heading"><div><p class="eyebrow">BUILD A REPEATABLE SYSTEM</p><h1>Trading Edge</h1><p>Turn your rules into a clear, measurable advantage.</p></div></div><div class="edge-grid"><div class="panel edge-card"><span class="icon blue">◎</span><h2>Your edge checklist</h2><div class="checklist" id="checklist"></div><div class="edge-score"><span>Consistency score</span><strong id="edgeScore">0%</strong></div></div><div class="panel insight-card"><p class="eyebrow">THE SIMPLE TRUTH</p><h2>An edge is what remains after emotion leaves the trade.</h2><p>Define your market, setup, risk and exit before the market opens. The checklist on the left is saved locally so it can become your daily ritual.</p><div class="rule"><span>01</span> Trade only your defined setup</div><div class="rule"><span>02</span> Risk a fixed amount on every trade</div><div class="rule"><span>03</span> Review the process, not just the result</div></div></div></section>
+
+    <section class="page" id="winrate"><div class="page-heading"><div><p class="eyebrow">MEASURE WHAT MATTERS</p><h1>Win Rate</h1><p>Find the numbers that keep your trading system profitable.</p></div></div><div class="win-layout"><div class="panel calculator-card"><h2>Performance inputs</h2><form id="winForm" class="form-grid"><label>Winning Trades<input name="wins" type="number" value="12" min="0"></label><label>Losing Trades<input name="losses" type="number" value="8" min="0"></label><label>Average Win (₹)<input name="avgWin" type="number" value="2500" min="0"></label><label>Average Loss (₹)<input name="avgLoss" type="number" value="1200" min="0"></label><button class="primary full" type="submit">Analyse Performance</button></form></div><div class="results" id="winResults"><p class="eyebrow">SYSTEM HEALTH</p><h2>Your trading maths</h2><div class="result-grid"></div><div class="formula" id="verdict"></div></div></div></section>
+  </main>
+  <dialog id="tradeDialog"><form method="dialog" id="tradeForm"><div class="modal-heading"><div><p class="eyebrow">NEW JOURNAL ENTRY</p><h2>Log a 30 MA + CIP trade</h2></div><button class="close" value="cancel">×</button></div><div class="form-grid trade-form"><label>Buy Date<input name="date" type="date" required></label><label>Scrip<input name="symbol" placeholder="e.g. GOLDM" required></label><label>Time Frame<input name="timeframe" placeholder="e.g. Daily / 15 min"></label><label>Strategy<select name="setup"><option>30 MA + CIP</option><option>Breakout</option><option>Pullback</option><option>Reversal</option></select></label><label>Entry Price<input name="entry" type="number" step="0.01" required></label><label>SL Set<input name="stop" type="number" step="0.01" required></label><label>Target<input name="target" type="number" step="0.01"></label><label>Exit Price<input name="exit" type="number" step="0.01" required></label><label>Quantity<input name="qty" type="number" min="1" required></label><label>Exit Date<input name="exitDate" type="date"></label><label class="wide">Why I took this trade<input name="why" placeholder="Your setup confirmation"></label><label>Learning from this trade<input name="learning" placeholder="Key learning"></label><label>Mistakes in this trade<input name="mistakes" placeholder="Any mistake"></label><label>Rating in execution out of 5<select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label></div><button class="primary full" value="default">Save Trade</button></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
